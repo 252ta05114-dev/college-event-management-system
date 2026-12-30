@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Event Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎓 College Event Management System</h1>
+    <p>Plan, Organize and Manage College Events</p>
+</header>
+
+<div class="container">
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+        <div class="card">
+            <h3>Total Events</h3>
+            <h2 id="totalEvents">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Registrations</h3>
+            <h2 id="totalRegistrations">0</h2>
+        </div>
+    </section>
+
+    <!-- Event Form -->
+    <section class="form-section">
+        <h2 id="formTitle">Add New Event</h2>
+
+        <form id="eventForm">
+
+            <input type="hidden" id="editId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Event Name</label>
+                    <input type="text" id="eventName"
+                        placeholder="Enter event name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Event Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option>Technical</option>
+                        <option>Cultural</option>
+                        <option>Sports</option>
+                        <option>Workshop</option>
+                        <option>Seminar</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Event Date</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Event Time</label>
+                    <input type="time" id="eventTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Event Venue</label>
+                    <input type="text" id="venue"
+                        placeholder="Enter venue" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Maximum Participants</label>
+                    <input type="number" id="capacity"
+                        min="1" placeholder="Enter capacity" required>
+                </div>
+
+            </div>
+
+            <div class="form-group description">
+                <label>Event Description</label>
+                <textarea id="description"
+                    placeholder="Describe the event..." required></textarea>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" id="submitBtn">
+                    Add Event
+                </button>
+
+                <button type="button" id="cancelBtn" hidden>
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <!-- Events -->
+    <section class="events-section">
+        <h2>Available College Events</h2>
+
+        <input type="text" id="search"
+            placeholder="🔍 Search events by name or category">
+
+        <div id="eventList" class="event-grid"></div>
+    </section>
+
+    <!-- Registration -->
+    <section class="registration-section">
+        <h2>Student Event Registration</h2>
+
+        <form id="registrationForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Student Name</label>
+                    <input type="text" id="studentName"
+                        placeholder="Enter student name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Roll Number</label>
+                    <input type="text" id="rollNumber"
+                        placeholder="Enter roll number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="studentEmail"
+                        placeholder="Enter email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Event</label>
+                    <select id="selectedEvent" required>
+                        <option value="">Choose Event</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit">Register Student</button>
+        </form>
+    </section>
+
+    <!-- Registration Records -->
+    <section class="records-section">
+        <h2>Registration Records</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Email</th>
+                        <th>Event</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="registrationTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 College Event Management System | DBMS Project</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
